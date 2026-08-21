@@ -8,6 +8,14 @@ This repository documents a two-month empirical-finance project that moved throu
 
 The main lesson was methodological: a correct equation is not enough. The security universe, observation timing, missing-data rules, identifier governance, and inference method determine what a result can honestly claim.
 
+## Start here
+
+- [Read the project portfolio](portfolio/Summer_Quant_Research_Project_Portfolio.pdf) for the shortest end-to-end explanation.
+- [Review the PEAD feasibility study](pead_feasibility/README.md) to see why the replication was stopped when free historical market-equity data proved inadequate.
+- [Review the U.S. CSAD replication](us_herding/README.md) for the paper-method benchmark.
+- [Review the Crypto extension](crypto_herding/README.md) for the governed universe, dynamic Top 30/50 construction, and Eq. (3) inference.
+- [Open the final Crypto Eq. (3) summary](crypto_herding/data/07_eq3/crypto_eq3_summary.csv) for the two headline result rows.
+
 ## Results at a glance
 
 | Study | Sample | Main result | Interpretation |
@@ -19,13 +27,44 @@ The main lesson was methodological: a correct equation is not enough. The securi
 
 The Crypto conclusion is deliberately narrow. It applies to the governed Coin Metrics Community sample, not to every cryptoasset or every possible definition of herding.
 
-## Repository map
+## Project structure
 
-- `portfolio/` — a concise, shareable project report.
-- `career/` — CV-ready bullets and a LinkedIn post draft.
-- `pead_feasibility/` — eight-stock CAR calculation and a one-month data-access audit.
-- `us_herding/` — U.S. daily `Rm`, `CSAD`, and Eq. (3) reproduction.
-- `crypto_herding/` — identifier governance, dynamic Top 30/50 construction, daily dispersion, and Eq. (3) inference.
+```text
+.
+├── portfolio/
+│   ├── Summer_Quant_Research_Project_Portfolio.pdf
+│   └── Summer_Quant_Research_Project_Portfolio.html
+├── pead_feasibility/
+│   ├── pead_car.py
+│   ├── coverage_audit.py
+│   ├── audits/
+│   ├── outputs/
+│   └── tests/
+├── us_herding/
+│   ├── scripts/download_ff49.py
+│   ├── src/
+│   ├── outputs/
+│   └── tests/
+├── crypto_herding/
+│   ├── audit_coinmetrics_community.py
+│   ├── audit_coinmetrics_universe.py
+│   ├── build_crypto_returns_dispersion.py
+│   ├── run_crypto_eq3.py
+│   ├── data/
+│   │   ├── 01_api_catalog/
+│   │   ├── 03_universe_governance/
+│   │   ├── 04_monthly_universe/
+│   │   ├── 05_daily_model_input/
+│   │   ├── 06_daily_returns_dispersion/
+│   │   └── 07_eq3/
+│   ├── docs/
+│   └── tests/
+├── DATA_LICENSES.md
+├── LICENSE
+└── requirements.txt
+```
+
+Within each research folder, `README.md` explains the local workflow, `tests/` verifies the implementation, and `outputs/` or numbered `data/` stages preserve the evidence needed to audit the result.
 
 Third-party papers, raw API responses, cache files, personal paths, and large licensed source datasets are intentionally excluded. Selected derived outputs and audit tables are retained so that the research decisions remain reviewable.
 
@@ -68,6 +107,8 @@ python -m pytest us_herding/tests
 
 The PEAD live-data script also requires an `FMP_API_KEY` environment variable. No API key is stored in this repository.
 
+For this public release, the full test suite reports `84 passed, 2 skipped`. The two skipped checks require the official Fama/French source CSV described above.
+
 ## Research boundaries
 
 - The PEAD component is a feasibility experiment, not a completed PEAD factor replication.
@@ -79,4 +120,3 @@ The PEAD live-data script also requires an `FMP_API_KEY` environment variable. N
 ## Data and code licensing
 
 Project code is released under the MIT License. Selected Coin Metrics-derived data remains subject to Coin Metrics Community's CC BY-NC 4.0 terms. The Fama/French source CSV is not redistributed; the repository provides an official downloader instead. See `DATA_LICENSES.md` for details.
-
