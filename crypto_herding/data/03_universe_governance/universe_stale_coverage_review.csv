@@ -1,0 +1,18 @@
+canonical_asset,source_identifiers,source_identifier_count,canonical_methods,confirmed_rank_eligible,decision_status,first_source_usable_date,last_source_usable_date,catalog_price_max_date,catalog_market_cap_max_date,price_continues_after_market_cap,review_reason
+ant,ant,1,direct,True,confirmed,2017-08-29,2024-11-07,2024-11-07,2024-11-07,False,Confirmed canonical coverage ends before final completed month; lifecycle is not inferred.
+bnb,bnb,1,direct,True,confirmed,2017-07-15,2019-04-22,2026-07-28,2019-04-22,True,Confirmed canonical coverage ends before final completed month; lifecycle is not inferred.
+bsv,bsv,1,direct,True,confirmed,2018-11-15,2023-08-07,2026-07-28,2023-08-07,True,Confirmed canonical coverage ends before final completed month; lifecycle is not inferred.
+dot,dot,1,direct,True,confirmed,2020-08-20,2022-06-03,2026-07-28,2022-06-03,True,Confirmed canonical coverage ends before final completed month; lifecycle is not inferred.
+gas,gas,1,direct,True,confirmed,2017-08-08,2025-10-30,2026-07-28,2025-10-30,True,Confirmed canonical coverage ends before final completed month; lifecycle is not inferred.
+hedg,hedg,1,direct,True,confirmed,2019-11-02,2022-01-27,2022-01-27,2022-01-27,False,Confirmed canonical coverage ends before final completed month; lifecycle is not inferred.
+maid,maid,1,direct,True,confirmed,2014-07-10,2025-01-23,2025-01-23,2025-01-23,False,Confirmed canonical coverage ends before final completed month; lifecycle is not inferred.
+mkr,mkr,1,direct,True,confirmed,2017-12-26,2026-03-25,2026-03-25,2026-03-25,False,Confirmed canonical coverage ends before final completed month; lifecycle is not inferred.
+neo,neo,1,direct,True,confirmed,2017-07-15,2025-10-30,2026-07-28,2025-10-30,True,Confirmed canonical coverage ends before final completed month; lifecycle is not inferred.
+pay,pay,1,direct,True,confirmed,2017-10-03,2025-06-25,2025-06-25,2025-06-25,False,Confirmed canonical coverage ends before final completed month; lifecycle is not inferred.
+ppt,ppt,1,direct,True,confirmed,2017-09-20,2022-09-12,2022-09-12,2022-09-12,False,Confirmed canonical coverage ends before final completed month; lifecycle is not inferred.
+qash,qash,1,direct,True,confirmed,2017-11-06,2024-12-12,2024-12-12,2024-12-12,False,Confirmed canonical coverage ends before final completed month; lifecycle is not inferred.
+rev_eth,rev_eth,1,direct,True,confirmed,2020-03-26,2024-03-27,2024-03-27,2024-03-27,False,Confirmed canonical coverage ends before final completed month; lifecycle is not inferred.
+swrv,swrv,1,direct,True,confirmed,2020-09-22,2025-03-27,2025-03-27,2025-03-27,False,Confirmed canonical coverage ends before final completed month; lifecycle is not inferred.
+vtc,vtc,1,direct,True,confirmed,2014-01-29,2023-12-10,2023-12-10,2023-12-10,False,Confirmed canonical coverage ends before final completed month; lifecycle is not inferred.
+wtc,wtc,1,direct,True,confirmed,2017-08-28,2024-06-16,2024-06-16,2024-06-16,False,Confirmed canonical coverage ends before final completed month; lifecycle is not inferred.
+xtz,xtz,1,direct,True,confirmed,2018-06-30,2022-04-28,2026-07-28,2022-04-28,True,Confirmed canonical coverage ends before final completed month; lifecycle is not inferred.

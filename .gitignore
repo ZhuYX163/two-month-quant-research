@@ -1,0 +1,21 @@
+.DS_Store
+.env
+.env.*
+*.key
+*.pem
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.Rhistory
+
+# Large or source-controlled data that is intentionally not redistributed.
+crypto_herding/raw/
+crypto_herding/data/02_normalized_coverage/target_daily_observations.csv
+crypto_herding/data/05_daily_model_input/canonical_daily_prices_2018_2026.csv
+crypto_herding/data/05_daily_model_input/daily_top30_top50_member_availability_2018_2026.csv
+crypto_herding/data/06_daily_returns_dispersion/daily_top30_top50_log_returns_2018_2026.csv
+us_herding/data/*.csv
+!us_herding/data/.gitkeep
+

@@ -1,0 +1,22 @@
+metric,value,note
+cached_api_latest_date,2026-07-28,UTC daily observations
+canonical_asset_date_rows,214869,No returns calculated
+component_price_conflict_rows,86,No averaging or substitution
+known_source_anomaly_rows,1,LEO 2026-06-25 preserved in raw cache; no replacement synthesized
+member_date_rows,231300,Fixed lagged monthly membership expanded to calendar days
+canonical_duplicate_asset_date_keys,0,Expected 0
+member_duplicate_date_universe_asset_keys,0,Expected 0
+daily_duplicate_date_universe_keys,0,Expected 0
+canonical_date_order_violations,0,Expected 0
+canonical_saved_nonpositive_prices,0,Expected 0; unusable values are blank and flagged
+daily_expected_member_count_mismatches,0,Expected 0
+member_current_price_unusable_rows,203,Includes source conflicts and missing dates
+member_prior_price_unusable_rows,201,Not necessarily the recorded primary failure reason
+member_return_input_unusable_rows,269,No return values calculated
+member_return_input_usable_rate,0.9988370082144401,Across Top30 and Top50 member-days
+top30_completed_sample_days,3072,Excludes partial July 2026
+top30_complete_return_input_days,2952,All N members have current and prior positive prices
+top30_complete_return_input_rate,0.9609375,Feasibility only; no return values
+top50_completed_sample_days,2738,Excludes partial July 2026
+top50_complete_return_input_days,2589,All N members have current and prior positive prices
+top50_complete_return_input_rate,0.9455807158509861,Feasibility only; no return values

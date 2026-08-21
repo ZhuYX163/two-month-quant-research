@@ -1,0 +1,55 @@
+section,universe_size,metric,value,note
+overall,,input_member_availability_rows,231300,Stage 05 input
+overall,,candidate_date_universe_rows,5866,Includes partial and incomplete dates
+overall,,included_member_return_rows,218010,Log-return percentage points
+overall,,included_daily_rm_csad_rows,5541,No Eq.3
+scope,,eq3_calculated,False,Stage 06 boundary
+data_quality,,member_duplicate_keys,0,Expected 0 or <=1e-12 for max differences
+data_quality,,daily_duplicate_keys,0,Expected 0 or <=1e-12 for max differences
+data_quality,,member_order_violations,0,Expected 0 or <=1e-12 for max differences
+data_quality,,daily_order_violations,0,Expected 0 or <=1e-12 for max differences
+data_quality,,nonfinite_member_returns,0,Expected 0 or <=1e-12 for max differences
+data_quality,,nonfinite_daily_values,0,Expected 0 or <=1e-12 for max differences
+data_quality,,nonpositive_source_prices,0,Expected 0 or <=1e-12 for max differences
+data_quality,,negative_csad_rows,0,Expected 0 or <=1e-12 for max differences
+data_quality,,prior_date_mismatches,0,Expected 0 or <=1e-12 for max differences
+data_quality,,member_count_mismatches,0,Expected 0 or <=1e-12 for max differences
+data_quality,,included_key_mismatches,0,Expected 0 or <=1e-12 for max differences
+data_quality,,partial_month_included_rows,0,Expected 0 or <=1e-12 for max differences
+data_quality,,max_member_return_recalculation_difference,0.0,Expected 0 or <=1e-12 for max differences
+data_quality,,max_rm_recalculation_difference,0.0,Expected 0 or <=1e-12 for max differences
+data_quality,,max_csad_recalculation_difference,0.0,Expected 0 or <=1e-12 for max differences
+data_quality,,max_abs_rm_identity_difference,0.0,Expected 0 or <=1e-12 for max differences
+data_quality,,max_rm_squared_identity_difference,2.842170943040401e-14,Expected 0 or <=1e-12 for max differences
+universe,30,candidate_days,3100,Includes partial latest month
+universe,30,completed_month_candidate_days,3072,Denominator for inclusion rate
+universe,30,included_complete_days,2952,Exactly N usable member returns
+universe,30,included_complete_day_rate,0.9609375,Included / completed-month candidate days
+universe,30,excluded_incomplete_return_days,120,No shrinking or rank substitution
+universe,30,excluded_partial_month_days,28,July 2026 partial cache
+universe,30,member_return_rows,88560,Included days times N
+universe,30,completed_month_count,101,Completed calendar months with a candidate membership
+universe,30,included_month_count,100,Completed months with at least one included day
+universe,30,fully_excluded_completed_months,2020-01,No date in these completed months passed the strict complete-day rule
+universe,30,first_included_date,2018-02-01,
+universe,30,last_included_date,2026-06-30,
+universe,30,min_Rm,-48.182778651767975,Log-return percentage points
+universe,30,max_Rm,22.98513575513304,Log-return percentage points
+universe,30,min_CSAD,0.4885212168713435,Log-return percentage points
+universe,30,max_CSAD,9.550677137827336,Log-return percentage points
+universe,50,candidate_days,2766,Includes partial latest month
+universe,50,completed_month_candidate_days,2738,Denominator for inclusion rate
+universe,50,included_complete_days,2589,Exactly N usable member returns
+universe,50,included_complete_day_rate,0.9455807158509861,Included / completed-month candidate days
+universe,50,excluded_incomplete_return_days,149,No shrinking or rank substitution
+universe,50,excluded_partial_month_days,28,July 2026 partial cache
+universe,50,member_return_rows,129450,Included days times N
+universe,50,completed_month_count,90,Completed calendar months with a candidate membership
+universe,50,included_month_count,89,Completed months with at least one included day
+universe,50,fully_excluded_completed_months,2020-01,No date in these completed months passed the strict complete-day rule
+universe,50,first_included_date,2019-01-01,
+universe,50,last_included_date,2026-06-30,
+universe,50,min_Rm,-52.55947756435048,Log-return percentage points
+universe,50,max_Rm,22.418759573349313,Log-return percentage points
+universe,50,min_CSAD,0.762056877171789,Log-return percentage points
+universe,50,max_CSAD,9.873696105598658,Log-return percentage points

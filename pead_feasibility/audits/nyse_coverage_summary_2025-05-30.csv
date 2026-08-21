@@ -1,0 +1,27 @@
+formation_month_end,metric,count,rate,status,note
+2025-05-30,candidate_count,2930,1.0,measured,FMP/Yahoo feasibility audit; not an exact DHS/CRSP result
+2025-05-30,processed_count,66,0.022525597269624574,measured,FMP/Yahoo feasibility audit; not an exact DHS/CRSP result
+2025-05-30,not_processed_count,2864,0.9774744027303754,measured,FMP/Yahoo feasibility audit; not an exact DHS/CRSP result
+2025-05-30,known_common_security_count,0,0.0,measured,FMP/Yahoo feasibility audit; not an exact DHS/CRSP result
+2025-05-30,known_non_common_security_count,75,0.025597269624573378,measured,FMP/Yahoo feasibility audit; not an exact DHS/CRSP result
+2025-05-30,security_type_unconfirmed_count,10,0.0034129692832764505,measured,FMP/Yahoo feasibility audit; not an exact DHS/CRSP result
+2025-05-30,classification_usable_count,57,0.019453924914675767,measured,FMP/Yahoo feasibility audit; not an exact DHS/CRSP result
+2025-05-30,financial_firm_count,20,0.006825938566552901,measured,FMP/Yahoo feasibility audit; not an exact DHS/CRSP result
+2025-05-30,market_cap_http_200_count,0,0.0,measured,FMP/Yahoo feasibility audit; not an exact DHS/CRSP result
+2025-05-30,market_cap_usable_count,0,0.0,measured,FMP/Yahoo feasibility audit; not an exact DHS/CRSP result
+2025-05-30,earnings_http_200_count,1,0.00034129692832764505,measured,FMP/Yahoo feasibility audit; not an exact DHS/CRSP result
+2025-05-30,earnings_usable_count,1,0.00034129692832764505,measured,FMP/Yahoo feasibility audit; not an exact DHS/CRSP result
+2025-05-30,yahoo_price_usable_count,0,0.0,measured,FMP/Yahoo feasibility audit; not an exact DHS/CRSP result
+2025-05-30,car_ready_count,0,0.0,measured,FMP/Yahoo feasibility audit; not an exact DHS/CRSP result
+2025-05-30,coverage_excluded_count,66,0.022525597269624574,measured,FMP/Yahoo feasibility audit; not an exact DHS/CRSP result
+2025-05-30,accounted_candidate_count,2930,1.0,measured,FMP/Yahoo feasibility audit; not an exact DHS/CRSP result
+2025-05-30,profile_http_200_count,66,0.022525597269624574,measured,FMP/Yahoo feasibility audit; not an exact DHS/CRSP result
+2025-05-30,market_cap_http_402_count,65,0.02218430034129693,measured,FMP/Yahoo feasibility audit; not an exact DHS/CRSP result
+2025-05-30,market_cap_http_429_count,1,0.00034129692832764505,measured,FMP/Yahoo feasibility audit; not an exact DHS/CRSP result
+2025-05-30,earnings_http_402_count,64,0.021843003412969283,measured,FMP/Yahoo feasibility audit; not an exact DHS/CRSP result
+2025-05-30,exclusion_reason_not_processed_fmp_stop_count,2864,0.9774744027303754,measured,FMP/Yahoo feasibility audit; not an exact DHS/CRSP result
+2025-05-30,exclusion_reason_market_cap_http_402_count,35,0.011945392491467578,measured,FMP/Yahoo feasibility audit; not an exact DHS/CRSP result
+2025-05-30,exclusion_reason_financial_firm_count,18,0.0061433447098976105,measured,FMP/Yahoo feasibility audit; not an exact DHS/CRSP result
+2025-05-30,exclusion_reason_classification_unavailable_count,9,0.0030716723549488053,measured,FMP/Yahoo feasibility audit; not an exact DHS/CRSP result
+2025-05-30,exclusion_reason_ipo_after_formation_date_count,3,0.0010238907849829352,measured,FMP/Yahoo feasibility audit; not an exact DHS/CRSP result
+2025-05-30,exclusion_reason_known_non_common_security_count,1,0.00034129692832764505,measured,FMP/Yahoo feasibility audit; not an exact DHS/CRSP result

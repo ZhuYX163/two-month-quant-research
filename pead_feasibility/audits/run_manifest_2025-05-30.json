@@ -1,0 +1,19 @@
+{
+  "formation_month_end": "2025-05-30",
+  "run_started_at": "2026-07-17T04:15:30.322524+00:00",
+  "run_completed_at": "2026-07-17T04:20:23.192990+00:00",
+  "calls_made": 182,
+  "candidate_count": 2930,
+  "processed_count": 66,
+  "run_complete": false,
+  "stopped_reason": "fmp_http_429",
+  "universe_limitations": [
+    "current_stock_list_is_not_a_historical_nyse_constituent_file",
+    "financial_filter_uses_current_fmp_sector_industry_not_historical_sic",
+    "fmp_stock_list_http_402_used_nasdaq_trader_current_fallback",
+    "delisted_endpoint_http_402"
+  ],
+  "methodology_label": "FMP/Yahoo-covered NYSE coverage feasibility audit",
+  "breakpoints_calculated": false,
+  "formal_dhs_replication": false
+}

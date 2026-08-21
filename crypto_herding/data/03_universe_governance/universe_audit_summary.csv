@@ -1,0 +1,26 @@
+section,metric,value,note
+input,input_identifier_count,135,Both PriceUSD and CapMrktCurUSD
+decision,keep_identifier_count,76,
+decision,exclude_identifier_count,40,
+decision,merge_identifier_count,19,
+decision,review_required_identifier_count,10,Not admitted to confirmed-clean ranking
+canonical,nonexcluded_canonical_asset_count,90,Includes review-required lineages
+canonical,confirmed_rank_eligible_canonical_count,80,"Maximum possible, not every month"
+monthly,completed_month_end_count,102,2018-01-31 through 2026-06-30
+monthly,months_supporting_confirmed_top30,102,rate=1.000000
+monthly,months_supporting_confirmed_top50,91,rate=0.892157
+monthly,first_month_end_supporting_confirmed_top30,2018-01-31,Selects next month
+monthly,first_month_end_supporting_confirmed_top50,2018-12-31,Selects next month
+sensitivity,months_top30_membership_not_stable_to_review,27,Unresolved migrations can change membership or make comparison incomplete
+sensitivity,months_top50_membership_not_stable_to_review,100,Includes months where confirmed Top50 is unavailable
+coverage,confirmed_canonical_assets_ending_before_final_month,17,"May be inactive, delisted, migrated, or a coverage gap"
+coverage,price_continues_after_market_cap_stops,6,Direct evidence of target market-cap coverage gaps
+reason,exclude_commodity_backed,2,
+reason,exclude_exact_duplicate_component,2,
+reason,exclude_stablecoin,30,
+reason,exclude_tokenized_fund,1,
+reason,exclude_wrapped_claim,5,
+reason,keep_distinct_economic_asset,76,
+reason,merge_network_components,5,
+reason,merge_token_migration,4,
+reason,review_legacy_network_fragment,10,

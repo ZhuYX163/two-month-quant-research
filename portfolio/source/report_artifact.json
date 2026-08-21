@@ -1,0 +1,186 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "From Replication Constraints to Reproducible Evidence",
+    "description": "A two-month quantitative research project covering PEAD data feasibility, U.S. CSAD herding replication, and a governed Crypto extension.",
+    "generatedAt": "2026-08-21T01:30:00Z",
+    "charts": [
+      {
+        "id": "identifier_governance",
+        "title": "Governance decisions for 135 Crypto identifiers",
+        "subtitle": "Every candidate was assigned a frozen KEEP, EXCLUDE, or MERGE action.",
+        "type": "horizontalBar",
+        "intent": "comparison",
+        "question": "How much identifier governance was required before forming the Crypto universe?",
+        "rationale": "The chart shows that a raw ticker list could not be treated as a list of distinct investable assets.",
+        "dataset": "identifier_governance",
+        "sourceId": "crypto_governance",
+        "encodings": {
+          "x": { "field": "decision", "type": "ordinal", "label": "Decision" },
+          "y": { "field": "count", "type": "quantitative", "label": "Identifiers", "format": "number" },
+          "tooltip": [
+            { "field": "meaning", "type": "text", "label": "Meaning" },
+            { "field": "share", "type": "text", "label": "Share of 135" }
+          ]
+        },
+        "valueFormat": "number",
+        "layout": "full"
+      }
+    ],
+    "tables": [
+      {
+        "id": "research_results",
+        "title": "Empirical results and defensible conclusions",
+        "subtitle": "A completed calculation can still produce an unsupported hypothesis.",
+        "dataset": "research_results",
+        "sourceId": "project_results",
+        "density": "dense",
+        "layout": "full",
+        "columns": [
+          { "field": "study", "label": "Study", "type": "text" },
+          { "field": "sample", "label": "Sample", "type": "text" },
+          { "field": "estimate", "label": "Key estimate", "type": "text" },
+          { "field": "inference", "label": "Inference", "type": "text" }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "pead_audit",
+        "label": "PEAD market-equity coverage audit",
+        "path": "pead_feasibility/audits/nyse_coverage_summary_2025-05-30.csv"
+      },
+      {
+        "id": "us_eq3",
+        "label": "U.S. Eq. (3) results",
+        "path": "us_herding/outputs/us_eq3_main_results_hac9.csv"
+      },
+      {
+        "id": "crypto_governance",
+        "label": "Crypto identifier governance audit",
+        "path": "crypto_herding/data/03_universe_governance/universe_audit_summary.csv",
+        "query": {
+          "engine": "reviewed frozen-file extraction",
+          "description": "Counts transcribed from the frozen identifier-governance audit.",
+          "sql": "SELECT * FROM (VALUES ('KEEP', 76), ('EXCLUDE', 40), ('MERGE', 19)) AS governance(decision, count)",
+          "tables_used": ["crypto_herding/data/03_universe_governance/universe_audit_summary.csv"]
+        }
+      },
+      {
+        "id": "crypto_eq3",
+        "label": "Crypto Eq. (3) summary",
+        "path": "crypto_herding/data/07_eq3/crypto_eq3_summary.csv"
+      },
+      {
+        "id": "project_results",
+        "label": "Reviewed project outputs",
+        "path": "README.md",
+        "query": {
+          "engine": "reviewed frozen-file extraction",
+          "description": "Selected results from the PEAD audit and the U.S. and Crypto Eq. (3) outputs.",
+          "sql": "SELECT * FROM project_results ORDER BY study_order",
+          "tables_used": ["pead_feasibility/audits/nyse_coverage_summary_2025-05-30.csv", "us_herding/outputs/us_eq3_main_results_hac9.csv", "crypto_herding/data/07_eq3/crypto_eq3_summary.csv"]
+        }
+      }
+    ],
+    "blocks": [
+      {
+        "id": "title",
+        "type": "markdown",
+        "body": "# From Replication Constraints to Reproducible Evidence\n\n## PEAD Data Feasibility, U.S. Herding Replication, and a Crypto Market Extension\n\n**Yixiao Zhu · Independent Quantitative Research Project · Summer 2026**"
+      },
+      {
+        "id": "opening",
+        "type": "markdown",
+        "body": "## Project motivation\n\nI began this project expecting quantitative finance to be mainly about finding a return pattern and turning it into code. The work changed that view. Across two research topics and three empirical stages, the central challenge was deciding whether the available data could support the exact claim I wanted to make.\n\nThe project therefore became an exercise in **research design, data engineering, statistical inference, and disciplined negative-result reporting**."
+      },
+      {
+        "id": "headline_metrics",
+        "type": "html",
+        "body": "<div style=\"display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px\"><div style=\"border:1px solid #dbe3ea;border-radius:12px;padding:18px;background:#f8fafc\"><div style=\"font-size:30px;font-weight:750;color:#12263a\">5,043</div><div style=\"font-size:13px;color:#52636b\">U.S. daily observations</div></div><div style=\"border:1px solid #dbe3ea;border-radius:12px;padding:18px;background:#f8fafc\"><div style=\"font-size:30px;font-weight:750;color:#12263a\">3,078</div><div style=\"font-size:13px;color:#52636b\">Crypto identifiers audited</div></div><div style=\"border:1px solid #dbe3ea;border-radius:12px;padding:18px;background:#f8fafc\"><div style=\"font-size:30px;font-weight:750;color:#12263a\">80</div><div style=\"font-size:13px;color:#52636b\">Confirmed-clean Crypto assets</div></div></div>"
+      },
+      {
+        "id": "project_arc",
+        "type": "markdown",
+        "body": "## The project arc\n\n**1. PEAD feasibility.** I implemented the DHS four-trading-day `[-2, +1]` market-adjusted CAR calculation for eight U.S. stocks. The code produced 160 valid events, but the broader audit found no usable historical market-equity observations through the available free FMP endpoint. Because exact monthly sorting requires point-in-time market equity, security status, and delisting information, I stopped at feasibility instead of filling the gaps with synthetic data.\n\n**2. U.S. herding replication.** I reproduced the traditional cross-sectional absolute deviation test using 49 Fama/French value-weighted industry portfolios over 1989-04-25 to 2009-04-24. This established the full path from raw daily returns to `Rm`, `CSAD`, OLS coefficients, and HAC inference.\n\n**3. Crypto extension.** I applied the same Eq. (3) methodology to a governed Coin Metrics Community universe. The primary sample used a dynamic Top 30; Top 50 served as a robustness check."
+      },
+      {
+        "id": "methodology",
+        "type": "markdown",
+        "body": "## Core methodology\n\nSource simple returns were converted to percentage-point log returns: `r(i,t) = 100 × ln(1 + simple_return_pct(i,t)/100)`. For each day, `Rm(t)` is the equal-weighted cross-sectional mean and `CSAD(t)` is the equal-weighted mean absolute distance from `Rm(t)`.\n\nThe nonlinear regression is:\n\n`CSAD(t) = c0 + c1 Rm(t) + c2 |Rm(t)| + c3 Rm(t)^2 + error(t)`\n\nTraditional herding evidence requires a **negative and statistically significant `c3`**: dispersion must bend downward when market movements become extreme. OLS estimates the coefficients; Newey-West/HAC standard errors make the inference more appropriate for daily residuals with heteroskedasticity and serial correlation."
+      },
+      {
+        "id": "results_table",
+        "type": "table",
+        "tableId": "research_results",
+        "layout": "full"
+      },
+      {
+        "id": "results_interpretation",
+        "type": "markdown",
+        "body": "## What the results mean\n\nThe U.S. unrestricted estimate was `c3 = 0.002023` with HAC `p = 0.5384`. The Crypto Top 30 estimate was `0.000520` with `p = 0.1888`; Top 50 was `0.000550` with `p = 0.2342`. All three estimates were positive and statistically insignificant.\n\nThe correct statement is therefore **insufficient evidence of traditional Eq. (3) herding in the tested samples**. This is not proof that herding never occurs. It is a bounded conclusion about these variables, universes, dates, and inference rules."
+      },
+      {
+        "id": "governance_text",
+        "type": "markdown",
+        "body": "## Why identifier governance mattered\n\nCoin Metrics exposed 3,078 identifiers with at least one daily metric, but only 135 had both `PriceUSD` and `CapMrktCurUSD`. Even those 135 could not be ranked immediately: the list included duplicate representations, wrapped assets, stablecoins, and migration-related identifiers.\n\nEvery candidate received a documented decision based on an explicit evidence table. After KEEP, EXCLUDE, and MERGE decisions, 90 non-excluded canonical assets remained; 80 were confirmed-clean and eligible for the dynamic ranking universe."
+      },
+      {
+        "id": "governance_chart",
+        "type": "chart",
+        "chartId": "identifier_governance",
+        "layout": "full"
+      },
+      {
+        "id": "time_integrity",
+        "type": "markdown",
+        "body": "## Time integrity and sample construction\n\nFor Crypto, the previous month-end market capitalization determined the following month's fixed Top 30 or Top 50 membership. Daily returns were included only when every scheduled member had valid current and previous prices. There was no forward-fill, no same-month replacement, and no reranking using information from later in the month.\n\nThese rules reduced coverage, but they kept the meaning of each daily cross-section stable and avoided obvious look-ahead."
+      },
+      {
+        "id": "engineering",
+        "type": "markdown",
+        "body": "## Engineering and verification\n\nThe project used Python, NumPy, pandas, SciPy, statsmodels, `yfinance`, structured CSV audits, cached API evidence, and automated tests. Each stage wrote both a research output and an audit trail: inclusion counts, missing-data reasons, identifier decisions, regression diagnostics, and frozen inference settings.\n\nThe most important distinction was that **engineering completion and hypothesis support are different outcomes**. A deterministic, tested pipeline can still return an insignificant coefficient. That is a valid research result, not a failed program."
+      },
+      {
+        "id": "ai_collaboration",
+        "type": "markdown",
+        "body": "## How I used AI\n\nI used AI as a research and coding assistant: to inspect papers and code, propose tests, explain statistical concepts, and help trace errors. I did not treat its first answer as a research decision. I repeatedly challenged assumptions, compared implementation details with the source methodology, approved data definitions before coding, and used tests and audit files to verify the final pipeline.\n\nThis process taught me that effective AI-assisted research still requires the researcher to own the question, timing assumptions, sample rules, and interpretation."
+      },
+      {
+        "id": "limitations",
+        "type": "markdown",
+        "body": "## Limitations\n\n- The PEAD study did not obtain the point-in-time market-equity and historical-security coverage needed for a full factor replication.\n- The U.S. public sample uses 49 industry portfolios rather than the paper's broader industry coverage, so exact coefficient matching is not expected.\n- Coin Metrics Community does not establish complete inactive/delisted coverage or historical data vintages.\n- Strict complete-day selection may remove dates non-randomly.\n- Eq. (3) measures a pattern consistent with herding; it does not identify investor psychology or causality."
+      },
+      {
+        "id": "future",
+        "type": "markdown",
+        "body": "## Where this leads next\n\nMy next focus is the engineering foundation of quantitative work: writing API collectors, building reliable local data systems, and strengthening algorithms and data-structure design. I also plan to study the derivation of the Kelly criterion, `f* = arg max_f E[log(1 + fR)]`, to understand how uncertain return distributions connect to capital allocation and long-run growth.\n\nThe project did not end with a profitable trading rule. It ended with a clearer understanding of how quantitative research, data engineering, and quantitative development fit together—and with a stronger standard for what counts as reproducible evidence."
+      },
+      {
+        "id": "references",
+        "type": "markdown",
+        "body": "## Data references\n\n- Kenneth R. French Data Library, 49 Industry Portfolios — Daily.\n- Coin Metrics Community Network Data, CC BY-NC 4.0.\n- Financial Modeling Prep and Yahoo Finance were used only in the PEAD feasibility component.\n\nSee the public repository's `DATA_LICENSES.md` for links and redistribution notes."
+      }
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "generatedAt": "2026-08-21T01:30:00Z",
+    "status": "ready",
+    "datasets": {
+      "identifier_governance": [
+        { "decision": "KEEP", "count": 76, "share": "56.3%", "meaning": "A standalone economic asset retained as its canonical representation." },
+        { "decision": "EXCLUDE", "count": 40, "share": "29.6%", "meaning": "A representation outside the frozen rank-eligible asset definition." },
+        { "decision": "MERGE", "count": 19, "share": "14.1%", "meaning": "An identifier mapped into a canonical economic asset." }
+      ],
+      "research_results": [
+        { "study": "PEAD feasibility", "sample": "8 stocks; 160 valid CAR events", "estimate": "0 usable historical-ME rows", "inference": "CAR logic worked; exact factor replication stopped" },
+        { "study": "U.S. CSAD Eq. (3)", "sample": "49 industries; n = 5,043", "estimate": "c3 = 0.002023; p = 0.5384", "inference": "No traditional herding evidence" },
+        { "study": "Crypto Top 30", "sample": "Primary; n = 2,952", "estimate": "c3 = 0.000520; p = 0.1888", "inference": "Insufficient evidence" },
+        { "study": "Crypto Top 50", "sample": "Robustness; n = 2,589", "estimate": "c3 = 0.000550; p = 0.2342", "inference": "Insufficient evidence" }
+      ]
+    }
+  }
+}
